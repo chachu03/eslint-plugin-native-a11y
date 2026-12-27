@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-Upgrading can add and remove reports, because rules now look at where a component comes from and the `recommended` and `strict` configs changed.
+Upgrading can add and remove reports, because rules now look at where a component comes from, the `recommended` and `strict` configs changed, and `has-valid-accessibility-value` checks more.
 
 ### Changed
 
@@ -14,6 +14,7 @@ Upgrading can add and remove reports, because rules now look at where a componen
 ### Fixed
 
 - Your own components named `Pressable`, `Touchable`, `Text`, `View` and so on are no longer reported as if they were React Native's. List them in `touchables` to check them. `no-nested-touchables` still counts them, since they can't be reached inside an `accessible` group either way.
+- `has-valid-accessibility-value` reports a `now` below `min` or above `max`, and a `min` above `max`. Only numbers written in the code are compared, so variables are never reported ([#44](https://github.com/imssurya/eslint-plugin-native-a11y/pull/44), thanks @lb1192176991-lab).
 
 ## 0.3.0 (2026-12-23)
 
