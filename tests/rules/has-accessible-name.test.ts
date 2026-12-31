@@ -89,6 +89,7 @@ jsxTester.run('has-accessible-name', rule, {
     '<Pressable onPress={add}><Text>{icon}</Text></Pressable>',
     '<Pressable onPress={add}><Text>+</Text></Pressable>',
     '<Pressable onPress={add}><Text>{"+"}</Text></Pressable>',
+    '<Pressable onPress={close}><Text>×</Text><CloseIcon /></Pressable>',
   ],
   invalid: [
     {
@@ -177,6 +178,8 @@ jsxTester.run('has-accessible-name', rule, {
     { code: '<Pressable onPress={close}><Text>× ✕</Text></Pressable>', errors: [missingIcon('Pressable')] },
     { code: '<Pressable onPress={close}>×</Pressable>', errors: [missingIcon('Pressable')] },
     { code: '<Pressable onPress={close}><Text><Text>×</Text></Text></Pressable>', errors: [missingIcon('Pressable')] },
+    { code: '<Pressable onPress={close}><View><Text>×</Text></View></Pressable>', errors: [missingIcon('Pressable')] },
+    { code: '<Pressable onPress={close}><Text>✖️</Text></Pressable>', errors: [missingIcon('Pressable')] },
   ],
 });
 

@@ -83,13 +83,10 @@ const ICON_CHARS = new Set(['×', '✕', '✖', '☰', '⋮', '⋯', '‹', '›
 
 /**
  * The text content of the children, or `undefined` when any part is unknown.
- * Text components are unwrapped; anything else (an icon, an image, a labelled child,
- * a variable, a call, an unknown component) is not text and is not known.
+ * Text components and layout views are unwrapped; anything else (an icon,
+ * an image, a labelled child, a variable, a call, an unknown component)
+ * is not text and is not known.
  */
-function iconTextContent(children: readonly JsxChild[], options: NameOptions): string | undefined {
-  return collect(children, options);
-}
-
 function collect(children: readonly JsxChild[], options: NameOptions): string | undefined {
   const parts: string[] = [];
   for (const child of children) {
@@ -125,6 +122,10 @@ function collect(children: readonly JsxChild[], options: NameOptions): string | 
           const inner = collect(child.children, options);
           if (inner === undefined) return undefined;
           parts.push(inner);
+        } else if (options.components.isContainer(name)) {
+          const inner = collect(child.children, options);
+          if (inner === undefined) return undefined;
+          parts.push(inner);
         } else {
           // Icon, image or unknown component: not text, and not known to carry a name.
           return undefined;
@@ -139,7 +140,7 @@ function collect(children: readonly JsxChild[], options: NameOptions): string | 
 }
 
 function isIconOnly(text: string): boolean {
-  const trimmed = text.trim();
+  const trimmed = text.replace(/\uFE0F/g, '').trim();
   if (trimmed.length === 0) return false;
   for (const ch of trimmed) {
     if (!ICON_CHARS.has(ch) && !/\s/.test(ch)) return false;
@@ -207,7 +208,7 @@ export default createRule('has-accessible-name', {
           (role !== undefined && INTERACTIVE_ROLES.includes(role) && components.isHostComponent(name, touchables));
         if (!isInteractive) return;
         if (hasSpreadProps(attributes) || isHidden(attributes) || hasLabel(attributes)) return;
-        const text = iconTextContent(node.children, options);
+        const text = collect(node.children, options);
         if (text !== undefined && isIconOnly(text)) {
           context.report({
             node: opening,
