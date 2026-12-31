@@ -13,13 +13,13 @@ A custom tab built from `Pressable` must expose whether it is the selected one, 
 Reported:
 
 ```jsx
-<Pressable role="tab" onPress={toggle}><Text>Orders</Text></Pressable>
+<Pressable role="tab" onPress={selectTab}><Text>Orders</Text></Pressable>
 ```
 
 Accepted:
 
 ```jsx
-<Pressable role="tab" aria-selected={active} onPress={toggle}><Text>Orders</Text></Pressable>
+<Pressable role="tab" aria-selected={active} onPress={selectTab}><Text>Orders</Text></Pressable>
 ```
 
 ## Options
